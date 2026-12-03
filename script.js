@@ -1,6 +1,6 @@
 (function () {
   const WA_NUMBER = '6285716899601';
-  const UNIT_PRICE = 5000;
+  const UNIT_PRICE = 10000;
   const SHIPPING_FEE = 5000;
   const ARRIVAL_THRESHOLD_METERS = 35;
 
