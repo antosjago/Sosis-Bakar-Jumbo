@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sosis Bakar Jumbo — Bekasi Utara (Rp5.000 / Tusuk)</title>
+  <meta name="description" content="Sosis Bakar Jumbo Rp5.000 per tusuk, antar khusus Bekasi Utara dengan GPS live. Owner: Janis T.P." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preload" as="image" href="logo.png" />
+  <meta name="theme-color" content="#0b0a09" />
+  <link rel="stylesheet" href="tailwind.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased selection:bg-ember-500/30 selection:text-ember-400">
+  <div id="intro" aria-hidden="true"><div class="logo" data-logo-slot></div><p>SOSIS BAKAR JUMBO</p></div>
+  <noscript><style>#intro { display: none; }</style></noscript>
+
+  <!-- Reusable Brand Logo Template -->
+  <template id="brand-logo-template">
+    <img src="logo.png" alt="Logo Sosis Bakar Jumbo" class="h-full w-full object-contain select-none drop-shadow-md" />
+  </template>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-charcoal-700/80 bg-charcoal-950/95">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="h-11 w-11 shrink-0 transition-transform duration-300 group-hover:scale-105" data-logo-slot></div>
+        <div>
+          <span class="block text-base font-extrabold tracking-tight text-white">Sosis Bakar Jumbo</span>
+          <span class="block text-[11px] font-medium text-ember-400">Rp5.000 / tusuk • Ongkir Rp5.000 • Bekasi Utara</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-stone-300 md:flex">
+        <a href="#pesan-sosis" class="transition-colors hover:text-ember-400">Pesan Sosis</a>
+        <a href="#saus" class="transition-colors hover:text-ember-400">Pilihan Saus</a>
+        <a href="#kemasan-logo" class="transition-colors hover:text-ember-400">Kemasan &amp; Logo</a>
+        <a href="#checkout" class="transition-colors hover:text-ember-400">GPS &amp; Antar</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="openCartBtn"
+          type="button"
+          class="relative inline-flex items-center gap-2 rounded-xl border border-charcoal-700 bg-charcoal-850 px-3.5 py-2 text-sm font-semibold text-white transition hover:border-ember-500/70 hover:bg-charcoal-800"
+        >
+          <svg class="h-4 w-4 text-ember-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Keranjang</span>
+          <span id="navCartBadge" class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ember-500 px-1.5 text-xs font-bold text-charcoal-950">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="progres" aria-hidden="true"></div>
+  <nav id="dok" aria-label="Menu cepat">
+    <a href="#pesan-sosis"><span>🌭</span>Pesan</a>
+    <a href="#saus"><span>🥫</span>Saus</a>
+    <a href="#kemasan-logo"><span>📦</span>Kemasan</a>
+    <a href="#checkout"><span>🛵</span>Antar</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden border-b border-charcoal-800/80 py-14 sm:py-20">
+    <div class="bara" aria-hidden="true"><i style="left:6%;animation-delay:0s"></i><i style="left:17%;animation-delay:2.6s"></i><i style="left:31%;animation-delay:4.8s"></i><i style="left:46%;animation-delay:1.3s"></i><i style="left:58%;animation-delay:5.9s"></i><i style="left:70%;animation-delay:3.4s"></i><i style="left:82%;animation-delay:0.7s"></i><i style="left:93%;animation-delay:4.1s"></i></div>
+    <div class="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-ember-500/15 blur-3xl animate-pulse-glow glow-a"></div>
+    <div class="pointer-events-none absolute right-0 top-1/3 h-64 w-64 rounded-full bg-brandred-600/10 blur-3xl glow-b"></div>
+
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-full border border-ember-500/30 bg-ember-500/10 px-3.5 py-1 text-xs font-semibold text-ember-400">
+          <span class="h-2 w-2 rounded-full bg-ember-400"></span>
+          <span>Rp5.000 / Tusuk • Ongkir Rp5.000 • Khusus Bekasi Utara</span>
+        </div>
+
+        <h1 class="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+          Sosis Bakar Jumbo <br />
+          <span class="bg-gradient-to-r from-ember-400 via-amber-300 to-brandred-600 bg-clip-text text-transparent">
+            Rp5 Ribu, Antar Bekasi Utara.
+          </span>
+        </h1>
+
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-stone-300 sm:text-lg">
+          Satu menu utama <strong class="text-white">Sosis Bakar Jumbo</strong> seharga <strong class="text-ember-400">Rp5.000</strong> per tusuk,
+          ongkir <strong class="text-amber-300">Rp5.000</strong> khusus <strong class="text-white">Bekasi Utara</strong>.
+          Bebas pilih saus <strong class="text-amber-300">Keju</strong>, <strong class="text-stone-200">Mayo</strong>,
+          <strong class="text-red-400">Pedas</strong>, atau <strong class="text-orange-400">Barbeque</strong>, dengan pelacakan GPS sampai tujuan.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3.5">
+          <a href="#pesan-sosis" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-ember-500 to-brandred-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-ember-600/25 transition hover:brightness-110">
+            <span>Pesan Sosis Bakar Jumbo</span>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="#checkout" class="inline-flex items-center justify-center gap-2 rounded-xl border border-charcoal-700 bg-charcoal-850 px-5 py-3.5 text-sm font-semibold text-stone-200 transition hover:border-ember-500/60 hover:text-white">
+            <span>Lacak GPS Bekasi Utara</span>
+          </a>
+        </div>
+
+        <div class="mt-8 grid grid-cols-3 gap-3 border-t border-charcoal-800 pt-6 text-left">
+          <div>
+            <p class="text-lg font-extrabold text-ember-400 sm:text-xl">Rp5.000</p>
+            <p class="text-xs text-stone-400">Harga satuan / tusuk</p>
+          </div>
+          <div>
+            <p class="text-lg font-extrabold text-amber-300 sm:text-xl">Rp5.000</p>
+            <p class="text-xs text-stone-400">Ongkir Bekasi Utara</p>
+          </div>
+          <div>
+            <p class="text-lg font-extrabold text-white sm:text-xl">GPS Live</p>
+            <p class="text-xs text-stone-400">Sampai baru Selesai</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Showcase with Product & Logo -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-3xl border border-charcoal-700/90 bg-gradient-to-b from-charcoal-850 to-charcoal-900 p-6 shadow-2xl">
+          <div class="flex items-center justify-between">
+            <span class="rounded-full bg-ember-500/15 px-3 py-1 text-xs font-bold text-ember-400">
+              BEKASI UTARA ONLY
+            </span>
+            <span class="text-xs font-medium text-stone-400">WA: 085716899601</span>
+          </div>
+
+          <div class="mt-4 flex flex-col items-center text-center">
+            <div class="h-32 w-32 animate-float-slow" data-logo-slot></div>
+
+            <div class="mt-3 w-full overflow-hidden rounded-2xl border border-charcoal-700/80 bg-charcoal-950/90">
+              <img
+                src="sosis.jpg"
+                alt="Sosis Bakar Jumbo di Panggangan"
+                width="900" height="900" fetchpriority="high" class="foto-hero w-full object-cover" decoding="async"
+                onerror="this.style.display='none'"
+              />
+              <div class="flex items-center justify-between px-4 py-2.5 text-xs">
+                <span class="font-semibold text-stone-300">Sosis Bakar Jumbo</span>
+                <span class="font-bold text-ember-400">Rp5.000 / tusuk</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pita" aria-hidden="true"><div><span>Sosis Bakar Jumbo Rp5.000</span><b>🔥</b><span>Saus Keju • Mayo • Pedas • BBQ</span><b>🔥</b><span>Ongkir Rp5.000 Bekasi Utara</span><b>🔥</b><span>Sosis Bakar Jumbo Rp5.000</span><b>🔥</b><span>Saus Keju • Mayo • Pedas • BBQ</span><b>🔥</b><span>Ongkir Rp5.000 Bekasi Utara</span><b>🔥</b><span>Sosis Bakar Jumbo Rp5.000</span><b>🔥</b><span>Saus Keju • Mayo • Pedas • BBQ</span><b>🔥</b><span>Ongkir Rp5.000 Bekasi Utara</span><b>🔥</b><span>Sosis Bakar Jumbo Rp5.000</span><b>🔥</b><span>Saus Keju • Mayo • Pedas • BBQ</span><b>🔥</b><span>Ongkir Rp5.000 Bekasi Utara</span><b>🔥</b></div></div>
+
+  <!-- Main Ordering Section -->
+  <section id="pesan-sosis" class="py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-ember-400">Menu Utama • Rp5.000 / Tusuk</span>
+          <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Pesan Sosis Bakar Jumbo
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-stone-400 sm:text-base">
+            Harga jual <strong class="text-ember-400">Rp5.000</strong> per tusuk, ongkir <strong class="text-amber-300">Rp5.000</strong> khusus <strong class="text-white">Bekasi Utara</strong>. Bebas pilih saus
+            <strong class="text-amber-300">Keju</strong>, <strong class="text-stone-200">Mayo</strong>,
+            <strong class="text-red-400">Pedas</strong>, atau <strong class="text-orange-400">Barbeque</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-12">
+        <!-- Left: Sosis Bakar Jumbo Builder Card -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl border border-charcoal-700 bg-charcoal-850 p-6 sm:p-8 shadow-xl">
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-charcoal-700/80 pb-5">
+              <div class="flex items-center gap-4">
+                <div class="h-16 w-16 shrink-0" data-logo-slot></div>
+                <div>
+                  <span class="inline-block rounded-md bg-brandred-600/20 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-red-300">
+                    Menu Tunggal
+                  </span>
+                  <h3 class="mt-1 text-2xl font-extrabold text-white">Sosis Bakar Jumbo</h3>
+                  <p class="text-xs text-stone-400">Sosis bakar jumbo dengan saus bebas pilih</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="block text-xs text-stone-400">Harga satuan</span>
+                <span class="text-2xl font-extrabold text-ember-400">Rp5.000</span>
+              </div>
+            </div>
+
+            <!-- Step 1: Pilih Saus -->
+            <div class="mt-6">
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-sm font-bold text-white">
+                  1. Pilih Saus (Bebas Pilih, Bisa Mix)
+                </label>
+                <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+                  Bebas Pilih
+                </span>
+              </div>
+
+              <div id="sauceOptions" class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <button
+                  type="button"
+                  data-sauce="Keju"
+                  class="sauce-btn flex flex-col items-start rounded-2xl border border-amber-400 bg-amber-400/15 p-3.5 text-left transition"
+                >
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-400/20 text-xs font-extrabold text-amber-300">KJ</span>
+                  <span class="mt-2 text-sm font-bold text-white">Keju</span>
+                  <span class="text-[11px] text-stone-300">Gurih creamy</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-sauce="Mayo"
+                  class="sauce-btn flex flex-col items-start rounded-2xl border border-charcoal-700 bg-charcoal-900/80 p-3.5 text-left transition hover:border-charcoal-600"
+                >
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-stone-200/15 text-xs font-extrabold text-stone-200">MY</span>
+                  <span class="mt-2 text-sm font-bold text-white">Mayo</span>
+                  <span class="text-[11px] text-stone-400">Lembut &amp; segar</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-sauce="Pedas"
+                  class="sauce-btn flex flex-col items-start rounded-2xl border border-charcoal-700 bg-charcoal-900/80 p-3.5 text-left transition hover:border-charcoal-600"
+                >
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-red-500/20 text-xs font-extrabold text-red-400">PD</span>
+                  <span class="mt-2 text-sm font-bold text-white">Pedas</span>
+                  <span class="text-[11px] text-stone-400">Cabai bakar nampol</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-sauce="Barbeque"
+                  class="sauce-btn flex flex-col items-start rounded-2xl border border-charcoal-700 bg-charcoal-900/80 p-3.5 text-left transition hover:border-charcoal-600"
+                >
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-orange-500/20 text-xs font-extrabold text-orange-400">BBQ</span>
+                  <span class="mt-2 text-sm font-bold text-white">Barbeque</span>
+                  <span class="text-[11px] text-stone-400">Smoky manis gurih</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Jumlah Tusuk & Catatan -->
+            <div class="mt-7 grid gap-4 sm:grid-cols-12">
+              <div class="sm:col-span-5">
+                <label class="block text-sm font-bold text-white">2. Jumlah Tusuk (@ Rp5.000)</label>
+                <div class="mt-2.5 flex items-center justify-between rounded-2xl border border-charcoal-700 bg-charcoal-900 px-3 py-2">
+                  <button
+                    id="builderQtyMinus"
+                    type="button"
+                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-charcoal-800 text-lg font-bold text-white transition hover:bg-ember-500 hover:text-charcoal-950"
+                    aria-label="Kurangi jumlah"
+                  >
+                    -
+                  </button>
+                  <span id="builderQtyValue" class="text-lg font-extrabold text-white">1</span>
+                  <button
+                    id="builderQtyPlus"
+                    type="button"
+                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-charcoal-800 text-lg font-bold text-white transition hover:bg-ember-500 hover:text-charcoal-950"
+                    aria-label="Tambah jumlah"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div class="sm:col-span-7">
+                <label for="builderNote" class="block text-sm font-bold text-white">Catatan Tambahan (Opsional)</label>
+                <input
+                  id="builderNote"
+                  type="text"
+                  placeholder="Contoh: Saus dipisah, ekstra pedas, matang sempurna"
+                  class="mt-2.5 w-full rounded-2xl border border-charcoal-700 bg-charcoal-900 px-4 py-3 text-sm text-white placeholder-stone-500 focus:border-ember-500 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Live Summary & Add to Cart CTA -->
+            <div class="mt-7 flex flex-col justify-between gap-4 rounded-2xl border border-ember-500/30 bg-charcoal-900/90 p-4 sm:flex-row sm:items-center">
+              <div>
+                <p class="text-xs text-stone-400">Ringkasan Pesanan</p>
+                <p id="builderSummaryText" class="mt-0.5 text-sm font-bold text-white">
+                  Sosis Bakar Jumbo • Saus: Keju (1x)
+                </p>
+                <p class="mt-1 text-xs text-stone-400">
+                  Total item: <span id="builderTotalPrice" class="text-base font-extrabold text-ember-400">Rp5.000</span>
+                </p>
+              </div>
+
+              <button
+                id="addBuiltToCartBtn"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-ember-500 to-brandred-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-ember-600/20 transition hover:brightness-110"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Masukkan ke Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Quick Sauce Preset Cards -->
+        <div id="saus" class="lg:col-span-5 flex flex-col justify-between gap-5">
+          <div class="rounded-3xl border border-charcoal-700 bg-charcoal-850 p-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-ember-400">4 Varian Saus • Harga Tetap Rp5.000</span>
+            <h3 class="mt-1 text-xl font-extrabold text-white">Pilihan Saus Favorit</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-400">
+              Klik salah satu pilihan saus di bawah untuk langsung menerapkannya ke Sosis Bakar Jumbo.
+            </p>
+
+            <div class="mt-4 space-y-3">
+              <button
+                type="button"
+                data-preset-sauces="Keju"
+                class="preset-sauce-btn flex w-full items-center justify-between rounded-2xl border border-charcoal-700 bg-charcoal-900 p-3.5 text-left transition hover:border-amber-400/70"
+              >
+                <div>
+                  <p class="text-sm font-bold text-white">Saus Keju</p>
+                  <p class="text-xs text-stone-400">Lumer, gurih, cocok disukai semua kalangan</p>
+                </div>
+                <span class="rounded-lg bg-amber-400/15 px-2.5 py-1 text-xs font-bold text-amber-300">Pilih</span>
+              </button>
+
+              <button
+                type="button"
+                data-preset-sauces="Mayo"
+                class="preset-sauce-btn flex w-full items-center justify-between rounded-2xl border border-charcoal-700 bg-charcoal-900 p-3.5 text-left transition hover:border-stone-300/70"
+              >
+                <div>
+                  <p class="text-sm font-bold text-white">Saus Mayo</p>
+                  <p class="text-xs text-stone-400">Creamy lembut dengan sentuhan gurih segar</p>
+                </div>
+                <span class="rounded-lg bg-stone-200/15 px-2.5 py-1 text-xs font-bold text-stone-200">Pilih</span>
+              </button>
+
+              <button
+                type="button"
+                data-preset-sauces="Pedas"
+                class="preset-sauce-btn flex w-full items-center justify-between rounded-2xl border border-charcoal-700 bg-charcoal-900 p-3.5 text-left transition hover:border-red-400/70"
+              >
+                <div>
+                  <p class="text-sm font-bold text-white">Saus Pedas</p>
+                  <p class="text-xs text-stone-400">Sensasi pedas menggigit yang berpadu dengan sosis bakar</p>
+                </div>
+                <span class="rounded-lg bg-red-500/15 px-2.5 py-1 text-xs font-bold text-red-400">Pilih</span>
+              </button>
+
+              <button
+                type="button"
+                data-preset-sauces="Barbeque"
+                class="preset-sauce-btn flex w-full items-center justify-between rounded-2xl border border-charcoal-700 bg-charcoal-900 p-3.5 text-left transition hover:border-orange-400/70"
+              >
+                <div>
+                  <p class="text-sm font-bold text-white">Saus Barbeque</p>
+                  <p class="text-xs text-stone-400">Aroma smoky BBQ manis-gurih khas panggangan</p>
+                </div>
+                <span class="rounded-lg bg-orange-500/15 px-2.5 py-1 text-xs font-bold text-orange-400">Pilih</span>
+              </button>
+
+              <button
+                type="button"
+                data-preset-sauces="Keju,Mayo,Pedas,Barbeque"
+                class="preset-sauce-btn flex w-full items-center justify-between rounded-2xl border border-ember-500/40 bg-ember-500/10 p-3.5 text-left transition hover:border-ember-400"
+              >
+                <div>
+                  <p class="text-sm font-bold text-ember-300">Mix 4 Saus Lengkap</p>
+                  <p class="text-xs text-stone-300">Keju + Mayo + Pedas + Barbeque sekaligus</p>
+                </div>
+                <span class="rounded-lg bg-ember-500 px-2.5 py-1 text-xs font-bold text-charcoal-950">All-In</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packaging & Logo Showcase Section -->
+  <section id="kemasan-logo" class="border-y border-charcoal-800 bg-charcoal-900/60 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-ember-400">Produk, Kemasan &amp; Logo</span>
+        <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Produk, Kemasan Box 18x5,5x5,5 cm &amp; Logo
+        </h2>
+        <p class="mt-2 text-sm text-stone-400 sm:text-base">
+          Sosis bakar jumbo yang dipanggang dengan glazing merah-keemasan, dikemas dalam box memanjang ukuran <strong class="text-white">18 cm &times; 5,5 cm &times; 5,5 cm</strong>, serta dilengkapi logo resmi.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <!-- Product Card -->
+        <div class="rounded-3xl border border-charcoal-700 bg-charcoal-850 p-6 flex flex-col justify-between">
+          <div>
+            <span class="rounded-full bg-ember-500/15 px-3 py-1 text-xs font-bold text-ember-400">
+              PRODUK UTAMA
+            </span>
+            <h3 class="mt-3 text-lg font-extrabold text-white">Sosis Bakar Jumbo</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-300">
+              Sosis bakar tusuk dengan sayatan bertekstur dan olesan saus panggang mengkilap. Rp5.000 / tusuk.
+            </p>
+          </div>
+          <div class="mt-4 overflow-hidden rounded-2xl border border-charcoal-700 bg-charcoal-950">
+            <img
+              src="sosis.jpg"
+              alt="Sosis Bakar Jumbo di Panggangan"
+              width="900" height="900" class="foto-kartu w-full object-cover" loading="lazy" decoding="async"
+              onerror="this.style.display='none'"
+            />
+          </div>
+        </div>
+
+        <!-- Packaging Card -->
+        <div class="rounded-3xl border border-charcoal-700 bg-charcoal-850 p-6 flex flex-col justify-between">
+          <div>
+            <span class="rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-300">
+              KEMASAN 18 &times; 5,5 &times; 5,5 CM
+            </span>
+            <h3 class="mt-3 text-lg font-extrabold text-white">Box Kraft &amp; Putih (18 cm)</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-300">
+              Box kaku lipat berukuran <strong class="text-white">panjang 18 cm, lebar 5,5 cm, tinggi 5,5 cm</strong> (tersedia warna kraft cokelat &amp; putih) pas untuk sosis bakar jumbo.
+            </p>
+          </div>
+          <div class="mt-4 overflow-hidden rounded-2xl border border-charcoal-700 bg-charcoal-950">
+            <img
+              src="kemasan.jpg"
+              alt="Kemasan Box Sosis Bakar 18 cm x 5,5 cm x 5,5 cm"
+              width="517" height="414" class="foto-kartu foto-box w-full object-contain" loading="lazy" decoding="async"
+              onerror="this.style.display='none'"
+            />
+          </div>
+        </div>
+
+        <!-- Logo Card -->
+        <div class="rounded-3xl border border-charcoal-700 bg-charcoal-850 p-6 flex flex-col justify-between">
+          <div>
+            <span class="rounded-full bg-brandred-600/20 px-3 py-1 text-xs font-bold text-red-300">
+              LOGO RESMI
+            </span>
+            <h3 class="mt-3 text-lg font-extrabold text-white">Stiker Logo Sosis Bakar Jumbo</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-300">
+              Logo lingkaran merah &amp; kuning dengan api, sosis, nomor <strong class="text-white">085716899601</strong>, dan tulisan <em class="font-hand text-sm text-amber-300">selamat menikmati</em>.
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-center rounded-2xl border border-charcoal-700 bg-charcoal-950 py-3">
+            <div class="h-32 w-32" data-logo-slot></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checkout Delivery & Real GPS Tracker Section (Bekasi Utara Only) -->
+  <section id="checkout" class="py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-ember-400">Khusus Bekasi Utara • Ongkir Rp5.000</span>
+        <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Pengantaran Bekasi Utara &amp; Lacak GPS
+        </h2>
+        <p class="mt-2 text-sm text-stone-400 sm:text-base">
+          Pengantaran <strong class="text-white">hanya melayani daerah Bekasi Utara</strong> dengan ongkir <strong class="text-amber-300">Rp5.000</strong>.
+          Pelanggan mengunci GPS mereka saat order (link lokasi terkirim ke WA kamu), lalu saat diantar status baru menjadi <strong class="text-emerald-300">Selesai</strong> ketika jarak ke titik tujuan tercapai.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-12">
+        <!-- Delivery Form -->
+        <form id="checkoutForm" class="lg:col-span-7 rounded-3xl border border-charcoal-700 bg-charcoal-850 p-6 sm:p-8 space-y-5">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="customerName" class="block text-xs font-bold uppercase tracking-wider text-stone-300">
+                Nama Pelanggan *
+              </label>
+              <input
+                id="customerName"
+                type="text"
+                required
+                placeholder="Nama pelanggan"
+                class="mt-2 w-full rounded-xl border border-charcoal-700 bg-charcoal-900 px-4 py-3 text-sm text-white placeholder-stone-500 focus:border-ember-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="customerPhone" class="block text-xs font-bold uppercase tracking-wider text-stone-300">
+                No. HP / WhatsApp Pelanggan *
+              </label>
+              <input
+                id="customerPhone"
+                type="tel"
+                required
+                placeholder="Contoh: 0812xxxxxxxx"
+                class="mt-2 w-full rounded-xl border border-charcoal-700 bg-charcoal-900 px-4 py-3 text-sm text-white placeholder-stone-500 focus:border-ember-500 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="deliveryArea" class="block text-xs font-bold uppercase tracking-wider text-stone-300">
+                Area Pengantaran *
+              </label>
+              <select
+                id="deliveryArea"
+                class="mt-2 w-full rounded-xl border border-charcoal-700 bg-charcoal-900 px-4 py-3 text-sm text-white focus:border-ember-500 focus:outline-none"
+              >
+                <option value="Bekasi Utara">Bekasi Utara (Ongkir Rp5.000)</option>
+                <option value="Luar Bekasi Utara">Luar Bekasi Utara (Tidak Tersedia)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="paymentMethod" class="block text-xs font-bold uppercase tracking-wider text-stone-300">
+                Metode Pembayaran
+              </label>
+              <select
+                id="paymentMethod"
+                class="mt-2 w-full rounded-xl border border-charcoal-700 bg-charcoal-900 px-4 py-3 text-sm text-white focus:border-ember-500 focus:outline-none"
+              >
+                <option value="COD (Bayar di Tempat saat Diantar)">COD (Bayar di Tempat saat Diantar)</option>
+                <option value="QRIS / E-Wallet">QRIS / E-Wallet</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="deliveryAddress" class="block text-xs font-bold uppercase tracking-wider text-stone-300">
+                Alamat Lengkap di Bekasi Utara *
+              </label>
+              <button
+                id="locateGpsBtn"
+                type="button"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 transition hover:bg-emerald-500/25"
+              >
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.364-6.364l-1.414 1.414M8.05 15.95l-1.414 1.414m11.314 0l-1.414-1.414M8.05 8.05L6.636 6.636M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                </svg>
+                <span>Kunci GPS Saya (Pelanggan)</span>
+              </button>
+            </div>
+            <textarea
+              id="deliveryAddress"
+              rows="2"
+              required
+              placeholder="Contoh: Jl. Perjuangan / Kaliabang / Harapan Baru, Bekasi Utara"
+              class="mt-2 w-full rounded-xl border border-charcoal-700 bg-charcoal-900 px-4 py-3 text-sm text-white placeholder-stone-500 focus:border-ember-500 focus:outline-none"
+            ></textarea>
+            <p id="gpsCoordsStatus" class="mt-1.5 text-xs text-stone-400">
+              GPS pelanggan belum dikunci — saat pelanggan klik <span class="text-emerald-300 font-semibold">Kunci GPS Saya</span>, titik lokasi mereka terkirim ke WA kamu.
+            </p>
+            <p id="areaWarningText" class="mt-1 hidden text-xs font-bold text-red-400">
+              Maaf, pengantaran hanya tersedia untuk daerah Bekasi Utara.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button
+              id="submitOrderBtn"
+              type="submit"
+              class="flex-1 min-w-[210px] inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-ember-500 to-brandred-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-ember-600/20 transition hover:brightness-110"
+            >
+              <span>Kirim Pesanan ke WhatsApp</span>
+            </button>
+            <button
+              id="trackCourierGpsBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-charcoal-700 bg-charcoal-900 px-5 py-3.5 text-sm font-semibold text-stone-200 transition hover:border-ember-500/60 hover:text-white"
+            >
+              <span>Lacak GPS Pengantaran</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Right: Order Summary & GPS Tracker -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="rounded-3xl border border-charcoal-700 bg-charcoal-850 p-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-extrabold text-white">Ringkasan Pesanan</h3>
+              <button id="clearCartBtn" type="button" class="text-xs font-semibold text-stone-400 hover:text-red-400">
+                Kosongkan
+              </button>
+            </div>
+
+            <div id="checkoutItemsList" class="mt-4 space-y-3 max-h-56 overflow-y-auto pr-1">
+              <p class="rounded-2xl border border-dashed border-charcoal-700 p-4 text-center text-xs text-stone-400">
+                Belum ada item di keranjang. Pilih Sosis Bakar Jumbo di atas terlebih dahulu.
+              </p>
+            </div>
+
+            <div class="mt-5 space-y-2 border-t border-charcoal-700 pt-4 text-sm">
+              <div class="flex justify-between text-stone-400">
+                <span>Subtotal Sosis (@ Rp5.000)</span>
+                <span id="summarySubtotal" class="font-semibold text-white">Rp0</span>
+              </div>
+              <div class="flex justify-between text-stone-400">
+                <span>Ongkir (Bekasi Utara)</span>
+                <span id="summaryShipping" class="font-semibold text-amber-300">Rp5.000</span>
+              </div>
+              <div class="flex justify-between border-t border-charcoal-700 pt-2.5 text-base font-extrabold text-white">
+                <span>Total Bayar</span>
+                <span id="summaryGrandTotal" class="text-ember-400">Rp0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- GPS Status Box -->
+          <div class="rounded-3xl border border-charcoal-700 bg-charcoal-850 p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-white">Status GPS Pengantaran</h3>
+              <span id="trackerBadge" class="rounded-full bg-charcoal-900 px-2.5 py-1 text-[11px] font-bold text-stone-400">
+                Menunggu GPS
+              </span>
+            </div>
+
+            <!-- Optional Target Coordinates Input for Courier when tracking customer's GPS from WA -->
+            <div class="mt-3 grid grid-cols-2 gap-2">
+              <input
+                id="targetLatInput"
+                type="number"
+                step="any"
+                placeholder="Lat tujuan (dari WA)"
+                class="rounded-xl border border-charcoal-700 bg-charcoal-900 px-3 py-2 text-xs text-white placeholder-stone-500 focus:border-ember-500 focus:outline-none"
+              />
+              <input
+                id="targetLngInput"
+                type="number"
+                step="any"
+                placeholder="Lng tujuan (dari WA)"
+                class="rounded-xl border border-charcoal-700 bg-charcoal-900 px-3 py-2 text-xs text-white placeholder-stone-500 focus:border-ember-500 focus:outline-none"
+              />
+            </div>
+
+            <div class="mt-3 rounded-2xl border border-charcoal-700 bg-charcoal-950 p-3.5">
+              <svg viewBox="0 0 360 116" class="h-28 w-full" role="img" aria-label="Peta Pelacakan GPS Bekasi Utara">
+                <defs>
+                  <pattern id="gpsGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1f1b18" stroke-width="1" />
+                  </pattern>
+                </defs>
+                <rect width="360" height="116" rx="12" fill="url(#gpsGrid)" />
+                <path id="gpsRoutePath" d="M 42 82 Q 130 24, 185 60 T 318 38" fill="none" stroke="#38302a" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round" />
+                <path id="gpsActivePath" d="M 42 82 Q 130 24, 185 60 T 318 38" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320" />
+
+                <!-- Origin -->
+                <circle cx="42" cy="82" r="7" fill="#f97316" />
+                <text x="42" y="103" fill="#a8a29e" font-size="10" font-weight="700" text-anchor="middle">Kurir</text>
+
+                <!-- Destination (Customer GPS Target) -->
+                <circle cx="318" cy="38" r="14" fill="#10b981" opacity="0.2" />
+                <circle cx="318" cy="38" r="7" fill="#10b981" />
+                <text x="318" y="61" fill="#6ee7b7" font-size="10" font-weight="700" text-anchor="middle">GPS Pelanggan</text>
+
+                <!-- Moving Courier Marker -->
+                <g id="courierMarker" transform="translate(42, 82)">
+                  <circle r="13" fill="#fb923c" opacity="0.25" />
+                  <circle r="6.5" fill="#fde047" stroke="#0b0a09" stroke-width="2" />
+                </g>
+              </svg>
+
+              <div class="mt-2 flex items-center justify-between gap-2 text-xs">
+                <span id="gpsTelemetryText" class="font-semibold text-stone-300">
+                  Menunggu koordinat GPS...
+                </span>
+                <span id="gpsCoordsReadout" class="font-mono text-[11px] text-emerald-400">
+                  GPS: Belum terkunci
+                </span>
+              </div>
+            </div>
+
+            <ol id="trackerSteps" class="mt-4 space-y-2.5 text-xs">
+              <li class="flex items-center gap-2.5 text-stone-400" data-step="0">
+                <span class="h-2.5 w-2.5 rounded-full bg-charcoal-700"></span>
+                <span>Pesanan diterima &amp; disiapkan (Bekasi Utara)</span>
+              </li>
+              <li class="flex items-center gap-2.5 text-stone-400" data-step="1">
+                <span class="h-2.5 w-2.5 rounded-full bg-charcoal-700"></span>
+                <span>Sosis Bakar Jumbo dibakar &amp; diberi saus</span>
+              </li>
+              <li class="flex items-center gap-2.5 text-stone-400" data-step="2">
+                <span class="h-2.5 w-2.5 rounded-full bg-charcoal-700"></span>
+                <span>OTW menuju titik GPS pelanggan</span>
+              </li>
+              <li class="flex items-center gap-2.5 text-stone-400" data-step="3">
+                <span class="h-2.5 w-2.5 rounded-full bg-charcoal-700"></span>
+                <span>Selesai — tiba di titik GPS tujuan</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cartDrawerOverlay" class="fixed inset-0 z-50 hidden bg-black/70">
+    <aside class="ml-auto flex h-full w-full max-w-md flex-col border-l border-charcoal-700 bg-charcoal-900 p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-charcoal-800 pb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="h-9 w-9" data-logo-slot></div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">Keranjang Pesanan</h3>
+            <p class="text-xs text-stone-400">Sosis Bakar Jumbo (@ Rp5.000 • Ongkir Rp5.000)</p>
+          </div>
+        </div>
+        <button id="closeCartBtn" type="button" class="rounded-xl border border-charcoal-700 p-2 text-stone-400 hover:text-white" aria-label="Tutup keranjang">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="drawerItemsList" class="my-4 flex-1 space-y-3 overflow-y-auto pr-1"></div>
+
+      <div class="border-t border-charcoal-800 pt-4 space-y-3">
+        <div class="flex justify-between text-sm">
+          <span class="text-stone-400">Ongkir Bekasi Utara</span>
+          <span class="font-bold text-amber-300">Rp5.000</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span class="text-stone-400">Total Sementara</span>
+          <span id="drawerSubtotal" class="font-extrabold text-ember-400">Rp0</span>
+        </div>
+        <a
+          id="goToCheckoutBtn"
+          href="#checkout"
+          class="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-ember-500 to-brandred-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-ember-600/20 transition hover:brightness-110"
+        >
+          Lanjut ke Pengantaran
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-300">
+    <div class="rounded-2xl border border-ember-500/40 bg-charcoal-850 px-5 py-3 text-xs font-bold text-white shadow-2xl sm:text-sm">
+      <span id="toastMessage">Ditambahkan ke keranjang</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-charcoal-800 bg-charcoal-950 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+      <div class="flex items-center gap-3">
+        <div class="h-11 w-11 shrink-0" data-logo-slot></div>
+        <div>
+          <p class="text-sm font-extrabold text-white">Sosis Bakar Jumbo</p>
+          <p class="text-xs text-stone-400">Rp5.000 / tusuk • Ongkir Rp5.000 (Bekasi Utara) • WA 085716899601</p>
+        </div>
+      </div>
+      <p class="text-xs text-stone-500">
+        Saus bebas pilih: Keju, Mayo, Pedas, Barbeque • Selamat menikmati.
+      </p>
+    </div>
+
+    <div class="owner">
+      <span class="owner-api" aria-hidden="true">🔥</span>
+      <p class="owner-label">Owner</p>
+      <p class="owner-nama font-hand">Janis T.P</p>
+      <p class="owner-hak">&copy; 2026 Sosis Bakar Jumbo &mdash; Bekasi Utara</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <!-- Animasi tampilan (terpisah dari fungsi toko) -->
+  <script src="efek.js"></script>
+</body>
+</html>
