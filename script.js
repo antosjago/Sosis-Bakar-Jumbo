@@ -1,12 +1,14 @@
 (function () {
   const WA_NUMBER = '6285716899601';
-  const UNIT_PRICE = 10000;
-  const SHIPPING_FEE = 5000;
+  const UNIT_PRICE = 10000; // harga per tusuk (7 tusuk = Rp70.000)
+  const MIN_QTY = 7; // minimal pesan 7 tusuk
+  const SHIPPING_FEE = 0; // ongkir gratis
+  const ongkirText = () => (SHIPPING_FEE === 0 ? 'GRATIS' : formatIDR(SHIPPING_FEE));
   const ARRIVAL_THRESHOLD_METERS = 35;
 
   const state = {
     sauces: ['Keju'],
-    qty: 1,
+    qty: 7,
     note: '',
     cart: [],
     customerGps: null,
@@ -44,7 +46,7 @@
 
     document.getElementById('builderQtyValue').textContent = state.qty;
     document.getElementById('builderSummaryText').textContent =
-      `Sosis Bakar Jumbo • Saus: ${sauceLabel} (${state.qty}x)`;
+      `Sosis Bakar Jumbo 7 Tusuk • Saus: ${sauceLabel} (${state.qty} tusuk)`;
     document.getElementById('builderTotalPrice').textContent = formatIDR(totalItemPrice);
 
     document.querySelectorAll('.sauce-btn').forEach((btn) => {
@@ -78,9 +80,11 @@
   });
 
   document.getElementById('builderQtyMinus').addEventListener('click', () => {
-    if (state.qty > 1) {
+    if (state.qty > MIN_QTY) {
       state.qty -= 1;
       renderBuilder();
+    } else {
+      showToast('Minimal pesan 7 tusuk');
     }
   });
 
@@ -112,15 +116,16 @@
     }
 
     renderCart();
-    showToast(`${state.qty}x Sosis Bakar Jumbo (${sauceLabel}) masuk keranjang`);
+    showToast(`${state.qty} tusuk Sosis Bakar Jumbo (${sauceLabel}) masuk keranjang`);
   });
 
   function updateCartItemQty(index, delta) {
     const item = state.cart[index];
     if (!item) return;
     item.qty += delta;
-    if (item.qty <= 0) {
+    if (item.qty < MIN_QTY) {
       state.cart.splice(index, 1);
+      showToast('Minimal pesan 7 tusuk, item dihapus');
     }
     renderCart();
   }
@@ -135,7 +140,7 @@
     document.getElementById('navCartBadge').textContent = totalCount;
     document.getElementById('drawerSubtotal').textContent = formatIDR(subtotal);
     document.getElementById('summarySubtotal').textContent = formatIDR(subtotal);
-    document.getElementById('summaryShipping').textContent = allowed ? formatIDR(SHIPPING_FEE) : 'Tidak Tersedia';
+    document.getElementById('summaryShipping').textContent = allowed ? ongkirText() : 'Tidak Tersedia';
     document.getElementById('summaryGrandTotal').textContent = formatIDR(grandTotal);
 
     const checkoutList = document.getElementById('checkoutItemsList');
@@ -397,6 +402,11 @@
       return;
     }
 
+    if (state.cart.reduce((sum, item) => sum + item.qty, 0) < MIN_QTY) {
+      showToast('Minimal pesan 7 tusuk');
+      return;
+    }
+
     const name = document.getElementById('customerName').value.trim();
     const phone = document.getElementById('customerPhone').value.trim();
     const address = document.getElementById('deliveryAddress').value.trim();
@@ -408,7 +418,7 @@
     const itemsText = state.cart
       .map(
         (item, i) =>
-          `${i + 1}. ${item.qty}x ${item.name} - Saus: ${item.sauces}${
+          `${i + 1}. ${item.qty} tusuk ${item.name} - Saus: ${item.sauces}${
             item.note ? ` [Catatan: ${item.note}]` : ''
           } = ${formatIDR(item.unitPrice * item.qty)}`
       )
@@ -425,7 +435,7 @@
       itemsText,
       '',
       `Subtotal: ${formatIDR(subtotal)}`,
-      `Ongkir (Bekasi Utara): ${formatIDR(SHIPPING_FEE)}`,
+      `Ongkir (Bekasi Utara): ${ongkirText()}`,
       `*Total Bayar: ${formatIDR(total)}*`,
       '',
       '*Data Pengantaran:*',
@@ -449,7 +459,7 @@
     state.cart = [];
     state.customerGps = null;
     state.sauces = ['Keju'];
-    state.qty = 1;
+    state.qty = MIN_QTY;
     state.note = '';
     document.getElementById('builderNote').value = '';
     document.getElementById('checkoutForm').reset();
