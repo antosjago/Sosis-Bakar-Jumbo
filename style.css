@@ -146,9 +146,58 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px rgba(249,115,2
 #pesan-sosis .rounded-3xl::before, #kemasan-logo .rounded-3xl::before, #checkout .rounded-3xl::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease; background: radial-gradient(340px circle at var(--mx,50%) var(--my,50%), rgba(249,115,22,.13), transparent 62%); }
 @media (hover: hover) { #pesan-sosis .rounded-3xl:hover::before, #kemasan-logo .rounded-3xl:hover::before, #checkout .rounded-3xl:hover::before { opacity: 1; } }
 
-/* garis api bawah header saat halaman di-scroll */
-header { box-shadow: 0 1px 0 rgba(243,208,138,.08), 0 14px 30px -24px rgba(234,88,12,.5); }
+/* =============== LIQUID GLASS ala iOS 26 =============== */
+header { background: transparent !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 8px 10px; }
+header > div,
+#dok {
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.03) 45%, rgba(255,255,255,.08)),
+              rgba(18,14,12,.6);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.35),
+              inset 0 -1px 1px rgba(255,255,255,.10),
+              0 8px 24px rgba(0,0,0,.35);
+}
+header > div { padding-top: 8px; padding-bottom: 8px; }
+#openCartBtn { border-radius: 999px; border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.08); box-shadow: inset 0 1px 1px rgba(255,255,255,.25); }
 
+/* =============== BUBBLE kaca (CSS saja) =============== */
+#dok { padding: 0 4px; }
+#dok a { position: relative; z-index: 1; border-radius: 999px; }
+
+#dok::before {
+  content: '';
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: calc((100% - 8px) / 4);
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.5),
+              inset 0 -2px 4px rgba(255,255,255,.12),
+              0 4px 12px rgba(0,0,0,.3);
+  opacity: 0;
+  transform: scale(.6);
+  transition: translate .5s cubic-bezier(.3,1.5,.5,1),
+              transform .35s ease, opacity .25s ease;
+  pointer-events: none;
+}
+
+/* muncul & geser ke menu yang aktif */
+#dok:has(a.aktif)::before { opacity: 1; transform: scale(1); }
+#dok:has(a:nth-child(2).aktif)::before { translate: 100% 0; }
+#dok:has(a:nth-child(3).aktif)::before { translate: 200% 0; }
+#dok:has(a:nth-child(4).aktif)::before { translate: 300% 0; }
+
+/* membesar saat ditekan */
+#dok:has(a:active)::before { transform: scale(1.12); }
+
+/* tombol keranjang membal */
+#openCartBtn { transition: scale .35s cubic-bezier(.3,2,.5,1), background-color .2s; }
+#openCartBtn:active { scale: 1.12; }
+
+section { scroll-margin-top: 84px; }
 /* tanda tangan owner */
 .owner { position: relative; margin: 34px auto 0; padding-top: 26px; text-align: center; }
 .owner::before { content: ''; position: absolute; top: 0; left: 50%; width: min(320px, 70%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #f3d08a, #f97316, #f3d08a, transparent); }
