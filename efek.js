@@ -83,7 +83,6 @@
     });
     kartu.addEventListener('pointerleave', () => { r = null; kartu.style.transform = ''; });
 
-    // Sorotan cahaya mengikuti kursor di kartu lain
     let target = null, px = 0, py = 0, tunggu2 = false;
     const sorot = () => {
       tunggu2 = false;
@@ -99,7 +98,6 @@
     }, { passive: true });
   }
 
-  // Pilihan saus "membal" saat diklik (jawaban atas aksi pengguna)
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.addEventListener('click', (e) => {
       const b = e.target.closest && e.target.closest('.sauce-btn, .preset-sauce-btn');
